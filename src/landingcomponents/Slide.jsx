@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import Slide1 from "../images/Slide-1.jpg";
 import Slide2 from "../images/Slide-2.jpg";
 import Slide3 from "../images/Slide-3.jpg";
@@ -10,32 +10,11 @@ import SlideLBtnHo2 from "../images/SlideLBtnHo2.svg";
 import SlideRBtnHo2 from "../images/SlideRBtnHo2.svg";
 import fix from "../images/final.mp4";
 const images = [Slide1, Slide2, Slide3];
-const delay = 4500;
 export const Slide = () => {
     const [index, setIndex] = useState(0);
     const [isHoveredL, setIsHoveredL] = useState(false);
     const [isHoveredR, setIsHoveredR] = useState(false);
-    const timeoutRef = useRef(null);
-    const resetTimeout = () => {
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-        }
-    };
 
-    useEffect(() => {
-        resetTimeout();
-        timeoutRef.current = setTimeout(
-            () =>
-                setIndex((prevIndex) =>
-                    prevIndex === images.length - 1 ? 0 : prevIndex + 1
-                ),
-            delay
-        );
-
-        return () => {
-            resetTimeout();
-        };
-    }, [index]);
     return (
         <div>
             <div class="gradient gradient--c"></div>
@@ -84,7 +63,7 @@ export const Slide = () => {
                     <div className="fix">
                         <div className="fixSlide">
                             <div className="fixTop">
-                                <video width="320" autoPlay muted loop>
+                                <video width="320" muted playsInline preload="auto">
                                     <source src={fix} type="video/mp4" />
                                 </video>
                             </div>
