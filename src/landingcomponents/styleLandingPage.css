@@ -1,4 +1,12 @@
 .LandingPage {
+  .slider,
+  .islider {
+    --base-duration: 0s;
+  }
+  .slide--current:hover .slide__image-wrapper {
+    transform: none;
+  }
+
   .IContent {
     display: none;
   }
