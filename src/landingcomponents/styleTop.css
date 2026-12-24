@@ -156,7 +156,6 @@ div.dropdown-menu:before {
 .stakeContent {
   overflow: hidden;
   width: 100%;
-  background-color: #241f26;
 }
 .dropdown-divider {
   border-top: 5px solid;
@@ -370,81 +369,61 @@ div.dropdown-menu:before {
 .img-icon {
   color: blue;
 }
-.gradient--c {
-  position: absolute;
-  background: radial-gradient(circle at top left, #203342, transparent 300px),
-    radial-gradient(circle at top right, #203342, transparent 300px);
-  /* radial-gradient(at bottom left, #856fb1, transparent 600px),
-    radial-gradient(at bottom right, #856fb1, transparent 1200px); */
-  height: 100%;
-  width: 100%;
+/* Figma's 1440 × 8197 frame uses 378px circles with a 250px Gaussian blur. */
+.LandingPage {
+  position: relative;
+  isolation: isolate;
+  background-color: #191919;
 }
-.gradient--2 {
-  position: absolute;
-  margin-top: -150px;
-  background: radial-gradient(circle at right, #203342, transparent 300px),
-    radial-gradient(circle at left, #203342, transparent 300px);
-
-  /* radial-gradient(at bottom left, #856fb1, transparent 600px),
-    radial-gradient(at bottom right, #856fb1, transparent 1200px); */
-  height: 600px;
-  width: 100%;
+.stakeContent .gradient {
+  display: none;
 }
-.gradient--3 {
+.stakeContent .gradient--c {
+  display: block;
   position: absolute;
-  margin-top: 450px;
-  background: radial-gradient(circle at right, #203342, transparent 400px);
-
-  height: 900px;
-  width: 100%;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: clip;
+  container-type: size;
 }
-.gradient--4 {
+.stakeContent .gradient--c::before {
+  content: "";
   position: absolute;
-  background: radial-gradient(circle at left, #203342, transparent 450px);
-
-  height: 900px;
-  width: 100%;
-}
-.gradient--5 {
-  position: absolute;
-  background: radial-gradient(circle at right, #203342, transparent 550px);
-  margin-top: 600px;
-  height: 1200px;
-  width: 100%;
-}
-.gradient--6 {
-  position: absolute;
-  background: radial-gradient(circle at right, #202e41, transparent 350px),
-    radial-gradient(circle at left, #202e41, transparent 350px);
-  height: 700px;
-  width: 100%;
-  margin-top: 800px;
-}
-.gradient--7 {
-  position: absolute;
-  background: radial-gradient(circle at right, #202e41, transparent 350px),
-    radial-gradient(circle at left, #202e41, transparent 350px);
-  height: 700px;
-  width: 100%;
-  margin-top: 200px;
-}
-.gradient--8 {
-  position: absolute;
-  background: radial-gradient(
-    circle at left bottom,
-    #202e41,
-    transparent 450px
-  );
-  height: 900px;
-  width: 100%;
-  margin-top: -30px;
-}
-.gradient--9 {
-  position: absolute;
-  background: radial-gradient(circle at right, #202e41, transparent 350px);
-  height: 700px;
-  width: 100%;
-  margin-top: -400px;
+  width: 378px;
+  height: 378px;
+  border-radius: 50%;
+  /* Keep the source circle outside the frame so it cannot clip its shadows. */
+  left: -567px;
+  top: -189px;
+  --left: 378px;
+  --right: calc(100cqw + 378px);
+  --y: calc(100cqh / 8197);
+  --pink: rgba(192, 61, 255, 0.5);
+  --purple: rgba(95, 61, 255, 0.5);
+  --blue: rgba(61, 124, 255, 0.5);
+  /* A box-shadow blur radius is twice its standard deviation. */
+  box-shadow:
+    var(--left) 87px 500px var(--pink),
+    var(--right) 87px 500px var(--purple),
+    var(--right) calc(1027 * var(--y)) 500px var(--blue),
+    calc(var(--left) - 67.2px) calc(1664 * var(--y)) 500px var(--pink),
+    var(--right) calc(2050 * var(--y)) 500px var(--pink),
+    calc(var(--right) + 128.69px) calc(2178.69 * var(--y)) 500px var(--blue),
+    calc(var(--left) - 160.31px) calc(2721 * var(--y)) 500px var(--blue),
+    calc(var(--right) - 65.31px) calc(3152 * var(--y)) 500px var(--pink),
+    calc(var(--left) - 289px) calc(3173 * var(--y)) 500px var(--pink),
+    calc(var(--right) - 194px) calc(3280.69 * var(--y)) 500px var(--blue),
+    calc(var(--left) - 95.31px) calc(4619 * var(--y)) 500px var(--pink),
+    calc(var(--right) - 16px) calc(4619 * var(--y)) 500px var(--pink),
+    calc(var(--left) - 224px) calc(4747.69 * var(--y)) 500px var(--blue),
+    calc(var(--right) + 112.69px) calc(4747.69 * var(--y)) 500px var(--blue),
+    calc(var(--right) - 194px) calc(6052 * var(--y)) 500px var(--blue),
+    calc(var(--left) - 95.31px) calc(6455 * var(--y)) 500px var(--pink),
+    calc(var(--right) + 45.69px) calc(7074 * var(--y)) 500px var(--pink),
+    calc(var(--right) - 83px) calc(7202.69 * var(--y)) 500px var(--blue),
+    calc(var(--left) + 135.69px) calc(7910 * var(--y)) 500px var(--pink),
+    calc(var(--left) + 7px) calc(8038.69 * var(--y)) 500px var(--blue);
 }
 /* .example__demo--radial-gradient {
   background-color: var(--color-cinder);
